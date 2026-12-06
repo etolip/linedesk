@@ -121,7 +121,9 @@ export function ConnectedApp({ app, canEdit, toast }: Props) {
     <>
       <Section
         id="ig-app"
-        learnMore={app === 'shopify' || app === 'slack' ? 'shopify-and-slack' : 'crm-apps'}
+        learnMore={
+          app === 'teams' ? 'microsoft-teams' : app === 'shopify' || app === 'slack' ? 'shopify-and-slack' : 'crm-apps'
+        }
         title={t('settings.integrations.app.title')}
         help={t(APP_TEXT[app].help, { name })}
       >

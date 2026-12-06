@@ -66,29 +66,32 @@ describe('isTeamsWebhookUrl', () => {
     expect(isTeamsWebhookUrl('https://prod-01.westus.logic.azure.com/workflows/123/triggers/manual/paths/invoke')).toBe(
       true,
     )
+    expect(isTeamsWebhookUrl('https://prod-01.usgovtexas.logic.azure.us/workflows/123/triggers/manual')).toBe(true)
     expect(isTeamsWebhookUrl('https://tenant.webhook.office.com/webhookb2/abc/IncomingWebhook/def/ghi')).toBe(true)
     expect(isTeamsWebhookUrl('https://env.api.powerplatform.us/powerautomate/workflows/1')).toBe(true)
   })
 
-  it('rejects non-HTTPS, arbitrary hosts, bare origins, and credentials', () => {
+  it('rejects non-HTTPS, arbitrary hosts, bare origins, ports, and credentials', () => {
     expect(isTeamsWebhookUrl('http://prod-01.westus.logic.azure.com/workflows/123')).toBe(false)
     expect(isTeamsWebhookUrl('https://evil.example.com/logic.azure.com/workflows/1')).toBe(false)
     expect(isTeamsWebhookUrl('https://logic.azure.com/workflows/1')).toBe(false)
     expect(isTeamsWebhookUrl('https://prod-01.westus.logic.azure.com/')).toBe(false)
+    expect(isTeamsWebhookUrl('https://prod-01.westus.logic.azure.com:8443/workflows/1')).toBe(false)
     expect(isTeamsWebhookUrl('https://user:pass@prod-01.westus.logic.azure.com/workflows/1')).toBe(false)
+    expect(isTeamsWebhookUrl('not a url')).toBe(false)
   })
 })
 
 describe('teamsMessage', () => {
-  it('builds an Adaptive Card v1.4 payload with facts, duration, steps, and action', () => {
-    const msg = teamsMessage(call({ urgent: true }))
+  it('builds a standard Adaptive Card v1.4 payload without an urgent banner', () => {
+    const msg = teamsMessage(call({ urgent: false }))
     expect(msg.type).toBe('message')
     const card = msg.attachments[0].content
     expect(card.type).toBe('AdaptiveCard')
     expect(card.version).toBe('1.4')
     expect(card.body[0].text).toBe('Leaking water heater')
-    expect(card.body[1]).toMatchObject({ color: 'Attention', text: 'Urgent' })
-    expect(card.body[2]).toEqual({
+    expect(card.body.some((block: { color?: string }) => block.color === 'Attention')).toBe(false)
+    expect(card.body[1]).toEqual({
       type: 'FactSet',
       facts: [
         { title: 'Caller', value: 'Dana Whitfield' },
@@ -96,11 +99,20 @@ describe('teamsMessage', () => {
         { title: 'Duration', value: '2m 5s' },
       ],
     })
+    expect(card.actions).toEqual([
+      { type: 'Action.OpenUrl', title: 'Open the call in Linedesk', url: 'https://app.example/#call/call-1' },
+    ])
+  })
+
+  it('includes a bold Attention banner when the call is urgent', () => {
+    const msg = teamsMessage(call({ urgent: true }))
+    const card = msg.attachments[0].content
+    expect(card.body[1]).toMatchObject({ type: 'TextBlock', weight: 'Bolder', color: 'Attention', text: 'Urgent' })
   })
 })
 
 describe('createTeamsConnector', () => {
-  it('posts Adaptive Card JSON and accepts 202 Accepted', async () => {
+  it('posts a regular call Adaptive Card and accepts 200 and 202 responses', async () => {
     const { doFetch, seen } = fakeFetch(() => ({ status: 202, text: '' }))
     const logged: string[] = []
     const res = await createTeamsConnector({ fetch: doFetch }).pushCall(accessOf(HOOK), call(), {
@@ -111,16 +123,80 @@ describe('createTeamsConnector', () => {
     expect(res).toEqual({ recordId: null, activityId: 'call-1' })
     expect(logged).toEqual(['call-1'])
     expect(seen).toHaveLength(1)
+    expect(seen[0].method).toBe('POST')
+    expect(seen[0].headers.get('content-type')).toBe('application/json')
+    const sent = JSON.parse(seen[0].body)
+    expect(sent.attachments[0].content.body.some((b: { color?: string }) => b.color === 'Attention')).toBe(false)
   })
 
-  it('rejects invalid webhook URLs and maps HTTP error statuses', async () => {
-    const { doFetch } = fakeFetch(() => ({ status: 404, text: 'Not Found' }))
+  it('posts an urgent call with the Attention urgent indicator in the card body', async () => {
+    const { doFetch, seen } = fakeFetch(() => ({ status: 200, text: '1' }))
+    await createTeamsConnector({ fetch: doFetch }).pushCall(accessOf(HOOK), call({ urgent: true }))
+    expect(seen).toHaveLength(1)
+    const sent = JSON.parse(seen[0].body)
+    expect(sent.attachments[0].content.body[1]).toMatchObject({ color: 'Attention', text: 'Urgent' })
+  })
+
+  it('returns retriable errors with Retry-After on 429, 5xx, and network failures', async () => {
+    const rateLimited = fakeFetch(() => ({
+      status: 429,
+      headers: { 'retry-after': '12' },
+      text: 'Too Many Requests',
+    }))
     await expect(
-      createTeamsConnector({ fetch: doFetch }).pushCall(accessOf('https://evil.com/x'), call()),
+      createTeamsConnector({ fetch: rateLimited.doFetch }).pushCall(accessOf(HOOK), call()),
+    ).rejects.toMatchObject({
+      app: 'teams',
+      kind: 'rate_limited',
+      status: 429,
+      retryAfterSec: 12,
+    } satisfies Partial<AppError>)
+
+    const serverError = fakeFetch(() => ({ status: 503, text: 'Service Unavailable' }))
+    await expect(
+      createTeamsConnector({ fetch: serverError.doFetch }).pushCall(accessOf(HOOK), call()),
+    ).rejects.toMatchObject({
+      app: 'teams',
+      kind: 'unavailable',
+      status: 503,
+    } satisfies Partial<AppError>)
+
+    const networkError = (async () => {
+      throw new TypeError('fetch failed')
+    }) as typeof fetch
+    await expect(createTeamsConnector({ fetch: networkError }).pushCall(accessOf(HOOK), call())).rejects.toMatchObject({
+      app: 'teams',
+      kind: 'unavailable',
+    } satisfies Partial<AppError>)
+  })
+
+  it('maps 400 to invalid, 401/403/404/410 to auth, and rejects bad webhook URLs before fetching', async () => {
+    const badRequest = fakeFetch(() => ({ status: 400, text: 'Invalid Adaptive Card payload' }))
+    await expect(
+      createTeamsConnector({ fetch: badRequest.doFetch }).pushCall(accessOf(HOOK), call()),
+    ).rejects.toMatchObject({
+      app: 'teams',
+      kind: 'invalid',
+      status: 400,
+    } satisfies Partial<AppError>)
+
+    for (const status of [401, 403, 404, 410]) {
+      const { doFetch } = fakeFetch(() => ({ status, text: 'Error' }))
+      await expect(createTeamsConnector({ fetch: doFetch }).pushCall(accessOf(HOOK), call())).rejects.toMatchObject({
+        app: 'teams',
+        kind: 'auth',
+        status,
+      } satisfies Partial<AppError>)
+    }
+
+    const { doFetch, seen } = fakeFetch(() => ({ status: 200 }))
+    await expect(
+      createTeamsConnector({ fetch: doFetch }).pushCall(accessOf('https://evil.example.com/hook'), call()),
     ).rejects.toMatchObject({ app: 'teams', kind: 'auth' } satisfies Partial<AppError>)
-    await expect(createTeamsConnector({ fetch: doFetch }).pushCall(accessOf(HOOK), call())).rejects.toMatchObject({
+    await expect(createTeamsConnector({ fetch: doFetch }).pushCall(accessOf(), call())).rejects.toMatchObject({
       app: 'teams',
       kind: 'auth',
     } satisfies Partial<AppError>)
+    expect(seen).toHaveLength(0)
   })
 })
