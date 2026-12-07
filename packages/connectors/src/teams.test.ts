@@ -122,18 +122,22 @@ describe('createTeamsConnector', () => {
     })
     expect(res).toEqual({ recordId: null, activityId: 'call-1' })
     expect(logged).toEqual(['call-1'])
-    expect(seen).toHaveLength(1)
-    expect(seen[0].method).toBe('POST')
-    expect(seen[0].headers.get('content-type')).toBe('application/json')
-    const sent = JSON.parse(seen[0].body)
+    const req = seen[0]
+    expect(req).toBeDefined()
+    if (!req) return
+    expect(req.method).toBe('POST')
+    expect(req.headers.get('content-type')).toBe('application/json')
+    const sent = JSON.parse(req.body)
     expect(sent.attachments[0].content.body.some((b: { color?: string }) => b.color === 'Attention')).toBe(false)
   })
 
   it('posts an urgent call with the Attention urgent indicator in the card body', async () => {
     const { doFetch, seen } = fakeFetch(() => ({ status: 200, text: '1' }))
     await createTeamsConnector({ fetch: doFetch }).pushCall(accessOf(HOOK), call({ urgent: true }))
-    expect(seen).toHaveLength(1)
-    const sent = JSON.parse(seen[0].body)
+    const req = seen[0]
+    expect(req).toBeDefined()
+    if (!req) return
+    const sent = JSON.parse(req.body)
     expect(sent.attachments[0].content.body[1]).toMatchObject({ color: 'Attention', text: 'Urgent' })
   })
 

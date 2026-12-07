@@ -5,8 +5,13 @@
     "apps/api/src/assign-notifications.ts",
     "packages/actions/src/calls.ts"
   ],
-  "booking": ["apps/web/src/settings/Calendar.tsx", "apps/api/src/bookings.ts"],
-  "business-info": ["apps/web/src/settings/Knowledge.tsx"],
+  "booking": [
+    "apps/web/src/settings/Calendar.tsx",
+    "apps/api/src/bookings.ts"
+  ],
+  "business-info": [
+    "apps/web/src/settings/Knowledge.tsx"
+  ],
   "call-details": [
     "apps/web/src/call/CallView.tsx",
     "apps/web/src/call/SummaryCard.tsx",
@@ -14,7 +19,10 @@
     "apps/web/src/call/ContactSide.tsx",
     "apps/web/src/call/BookingCard.tsx"
   ],
-  "call-emails": ["apps/web/src/settings/CallEmails.tsx", "apps/api/src/emails/**"],
+  "call-emails": [
+    "apps/web/src/settings/CallEmails.tsx",
+    "apps/api/src/emails/**"
+  ],
   "connect-ai-agent": [
     "apps/web/src/integrations/connectPlan.ts",
     "apps/web/src/integrations/catalog.ts",
@@ -29,7 +37,10 @@
     "packages/actions/src/calendar.ts",
     "packages/calendar/src/*"
   ],
-  "contacts": ["apps/web/src/contacts/*.tsx", "apps/web/src/contacts/csvImport.ts"],
+  "contacts": [
+    "apps/web/src/contacts/*.tsx",
+    "apps/web/src/contacts/csvImport.ts"
+  ],
   "crm-apps": [
     "apps/web/src/integrations/ConnectedApp.tsx",
     "packages/connectors/src/crm.ts",
@@ -65,16 +76,31 @@
     "apps/web/src/admin/BillingSwitch.tsx",
     "packages/actions/src/admin.ts"
   ],
-  "developers/contributing": ["CONTRIBUTING.md", "SECURITY.md", "LICENSE", "docs/translations.md"],
-  "developers/coolify": ["docker-compose.yml", "scripts/setup.sh", "docker/Caddyfile"],
-  "developers/digitalocean": ["scripts/install.sh"],
+  "developers/contributing": [
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "LICENSE",
+    "docs/translations.md"
+  ],
+  "developers/coolify": [
+    "docker-compose.yml",
+    "scripts/setup.sh",
+    "docker/Caddyfile"
+  ],
+  "developers/digitalocean": [
+    "scripts/install.sh"
+  ],
   "developers/docker-compose": [
     "docker-compose.yml",
     "docker-compose.https.yml",
     "scripts/setup.sh",
     "apps/api/src/setup-check.ts"
   ],
-  "developers/dokploy": ["docker-compose.yml", "scripts/setup.sh", "docker/Caddyfile"],
+  "developers/dokploy": [
+    "docker-compose.yml",
+    "scripts/setup.sh",
+    "docker/Caddyfile"
+  ],
   "developers/domain-and-https": [
     "scripts/install.sh",
     "docker-compose.https.yml",
@@ -104,7 +130,9 @@
     "apps/api/src/user-create.ts",
     "apps/web/src/admin/route.ts"
   ],
-  "developers/hetzner": ["scripts/install.sh"],
+  "developers/hetzner": [
+    "scripts/install.sh"
+  ],
   "developers/install": [
     "scripts/install.sh",
     "scripts/setup.sh",
@@ -128,7 +156,9 @@
     "apps/web/src/integrations/connectPlan.ts",
     "apps/web/src/agentTools.ts"
   ],
-  "developers/other-providers": ["scripts/install.sh"],
+  "developers/other-providers": [
+    "scripts/install.sh"
+  ],
   "developers/outbound-calls-api": [
     "apps/api/src/outbound-call.ts",
     "apps/api/src/outbound-retry.ts",
@@ -142,15 +172,31 @@
     "apps/agent/src/setup-sip.ts",
     "apps/web/src/admin/TryOut.tsx"
   ],
-  "developers/proxy-and-cloudflare": ["docker-compose.cloudflare.yml", "docker/Caddyfile", "ops/server/setup.sh"],
+  "developers/proxy-and-cloudflare": [
+    "docker-compose.cloudflare.yml",
+    "docker/Caddyfile",
+    "ops/server/setup.sh"
+  ],
   "developers/recordings-storage": [
     "packages/actions/src/admin.ts",
     "docker-compose.yml",
     "apps/api/src/provider-settings.ts"
   ],
-  "developers/requirements": ["docker-compose.yml", "scripts/install.sh", "docs/hosting.md", "docs/self-hosting.md"],
-  "developers/responsibilities": ["docs/operator-responsibilities.md", "apps/web/src/settings/AssistantSettings.tsx"],
-  "developers/settings-reference": [".env.example", "docs/self-hosting.md", "apps/api/src/providers-import.ts"],
+  "developers/requirements": [
+    "docker-compose.yml",
+    "scripts/install.sh",
+    "docs/hosting.md",
+    "docs/self-hosting.md"
+  ],
+  "developers/responsibilities": [
+    "docs/operator-responsibilities.md",
+    "apps/web/src/settings/AssistantSettings.tsx"
+  ],
+  "developers/settings-reference": [
+    ".env.example",
+    "docs/self-hosting.md",
+    "apps/api/src/providers-import.ts"
+  ],
   "developers/sign-in-providers": [
     "packages/actions/src/admin.ts",
     "apps/web/src/admin/ProviderLogo.tsx",
@@ -177,7 +223,11 @@
     "docs/local.md",
     "scripts/setup.sh"
   ],
-  "developers/update": ["scripts/update.sh", "scripts/deploy.sh", "docs/self-hosting.md"],
+  "developers/update": [
+    "scripts/update.sh",
+    "scripts/deploy.sh",
+    "docs/self-hosting.md"
+  ],
   "developers/voice-servers": [
     "docker-compose.voice.yml",
     "docker-compose.voice-media.yml",
@@ -191,16 +241,28 @@
     "apps/web/src/settings/Webhooks.tsx",
     "apps/api/src/test-lookup.ts"
   ],
-  "forward-your-number": ["apps/web/src/onboarding/ForwardingGuide.tsx", "apps/web/src/onboarding/ForwardingCheck.tsx"],
+  "forward-your-number": [
+    "apps/web/src/onboarding/ForwardingGuide.tsx",
+    "apps/web/src/onboarding/ForwardingCheck.tsx"
+  ],
   "go-live-checklist": [
     "apps/web/src/inbox/GoLiveChecklist.tsx",
     "apps/web/src/inbox/goLive.ts",
     "packages/actions/src/onboarding.ts",
     "packages/actions/src/setup-state.ts"
   ],
-  "greeting-and-languages": ["apps/web/src/settings/AssistantSettings.tsx", "packages/actions/src/settings.ts"],
-  "hours-and-holidays": ["apps/web/src/settings/BusinessHours.tsx", "apps/web/src/settings/Holidays.tsx"],
-  "how-linedesk-answers-calls": ["apps/agent/src/prompt.ts", "apps/web/src/call/CallView.tsx"],
+  "greeting-and-languages": [
+    "apps/web/src/settings/AssistantSettings.tsx",
+    "packages/actions/src/settings.ts"
+  ],
+  "hours-and-holidays": [
+    "apps/web/src/settings/BusinessHours.tsx",
+    "apps/web/src/settings/Holidays.tsx"
+  ],
+  "how-linedesk-answers-calls": [
+    "apps/agent/src/prompt.ts",
+    "apps/web/src/call/CallView.tsx"
+  ],
   "in-call-sms": [
     "apps/web/src/settings/Texts.tsx",
     "packages/actions/src/texts.ts",
@@ -267,7 +329,10 @@
     "apps/api/src/outbound-call.ts",
     "packages/actions/src/calls.ts"
   ],
-  "own-phone-system": ["apps/web/src/settings/OwnPhoneSystem.tsx", "apps/web/src/settings/Carrier.tsx"],
+  "own-phone-system": [
+    "apps/web/src/settings/OwnPhoneSystem.tsx",
+    "apps/web/src/settings/Carrier.tsx"
+  ],
   "partners/activate": [
     "apps/web/src/partner/PartnerSetup.tsx",
     "apps/web/src/Signup.tsx",
@@ -355,7 +420,10 @@
     "apps/web/src/shell/Overlays.tsx",
     "packages/actions/src/calls.ts"
   ],
-  "rules-and-ai-disclosure": ["apps/web/src/settings/AssistantSettings.tsx", "docs/operator-responsibilities.md"],
+  "rules-and-ai-disclosure": [
+    "apps/web/src/settings/AssistantSettings.tsx",
+    "docs/operator-responsibilities.md"
+  ],
   "setup-with-ai-agent": [
     "apps/web/src/onboarding/AgentSetup.tsx",
     "packages/actions/src/agent-setup.ts",
@@ -367,11 +435,6 @@
     "apps/web/src/integrations/ConnectedApp.tsx",
     "packages/connectors/src/shopify.ts",
     "packages/connectors/src/slack.ts",
-    "packages/actions/src/apps.ts"
-  ],
-  "microsoft-teams": [
-    "apps/web/src/integrations/ConnectedApp.tsx",
-    "packages/connectors/src/teams.ts",
     "packages/actions/src/apps.ts"
   ],
   "sign-in-and-security": [
@@ -387,7 +450,9 @@
     "apps/web/src/onboarding/ActivateStep.tsx",
     "packages/actions/src/onboarding.ts"
   ],
-  "silence-and-hanging-up": ["apps/web/src/settings/AssistantSettings.tsx"],
+  "silence-and-hanging-up": [
+    "apps/web/src/settings/AssistantSettings.tsx"
+  ],
   "spam-and-blocking": [
     "apps/web/src/inbox/changes.ts",
     "packages/actions/src/settings.ts",
@@ -406,9 +471,17 @@
     "packages/actions/src/team.ts",
     "packages/actions/src/define.ts"
   ],
-  "test-call": ["apps/web/src/settings/TestCall*.tsx"],
-  "transfers": ["apps/web/src/settings/TransferContacts.tsx", "apps/agent/src/transfer*.ts"],
-  "voice": ["apps/web/src/settings/VoiceSettings.tsx", "apps/web/src/settings/CallQuality.tsx"],
+  "test-call": [
+    "apps/web/src/settings/TestCall*.tsx"
+  ],
+  "transfers": [
+    "apps/web/src/settings/TransferContacts.tsx",
+    "apps/agent/src/transfer*.ts"
+  ],
+  "voice": [
+    "apps/web/src/settings/VoiceSettings.tsx",
+    "apps/web/src/settings/CallQuality.tsx"
+  ],
   "zapier-make-n8n": [
     "apps/web/src/settings/ZapierGuide.tsx",
     "apps/web/src/integrations/Developers.tsx",
@@ -423,8 +496,15 @@
     "app.json",
     "docs/deploy/railway.md"
   ],
-  "developers/railway": ["docs/deploy/railway.md", "docker/Caddyfile", "apps/agent/src/api-client.ts"],
-  "developers/render": ["render.yaml", "docker/app-entrypoint.sh"],
+  "developers/railway": [
+    "docs/deploy/railway.md",
+    "docker/Caddyfile",
+    "apps/agent/src/api-client.ts"
+  ],
+  "developers/render": [
+    "render.yaml",
+    "docker/app-entrypoint.sh"
+  ],
   "developers/heroku": [
     "app.json",
     "heroku.yml",
