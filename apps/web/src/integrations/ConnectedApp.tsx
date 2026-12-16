@@ -31,16 +31,16 @@ import { refreshOnReturn } from '../refreshOnReturn.ts'
 import { Section } from '../settings/fields.tsx'
 import { callAction, readAction, useWriteAction } from '../settings/settings-api.ts'
 import { useRows, useRun } from '../store.tsx'
-import { useConnectBlocked } from '../supportAccess.ts'
 import { Checkbox, Switch } from '../ui/controls.tsx'
 import { Badge, Button, Icon } from '../ui/kit.tsx'
+import { StatusMark } from '../ui/StatusMark.tsx'
 import { Loading, SkeletonList, useLoadState } from '../ui/LoadStates.tsx'
 import { List, ListEmpty, ListRow } from '../ui/list.tsx'
 import { SettingRow } from '../ui/SettingRow.tsx'
-import { StatusMark } from '../ui/StatusMark.tsx'
-import { NotOnServer, useIntegrationsAvailable } from './available.tsx'
 import { appConnectErrorKey, appConnectResult, appPushErrorKey, appSettingsWith, nameKey } from './catalog.ts'
+import { NotOnServer, useIntegrationsAvailable } from './available.tsx'
 import { loadShopifySetup, SHOPIFY_SETUP, ShopifyNotConnected, shopToConnect, withoutConnect } from './ShopifySetup.tsx'
+import { useConnectBlocked } from '../supportAccess.ts'
 
 type Props = {
   app: ConnectableApp
@@ -211,6 +211,7 @@ function useConnect(app: ConnectableApp, toast: Props['toast']) {
 function TeamsNotConnected({ canEdit, toast }: { canEdit: boolean; toast: Props['toast'] }) {
   const t = useT()
   const name = t(nameKey('teams'))
+  const write = useWriteAction()
   const blocked = useConnectBlocked()
   const [webhookUrl, setWebhookUrl] = useState('')
   const [saving, setSaving] = useState(false)
@@ -221,10 +222,11 @@ function TeamsNotConnected({ canEdit, toast }: { canEdit: boolean; toast: Props[
     if (blocked || saving || !webhookUrl.trim()) return
     setSaving(true)
     try {
-      await callAction<AppConnectWebhookData>('app.connectWebhook', { app: 'teams', webhookUrl: webhookUrl.trim() })
+      await write<AppConnectWebhookData>('app.connectWebhook', { app: 'teams', webhookUrl: webhookUrl.trim() })
       toast(t('settings.integrations.app.connected', { name }))
     } catch (err) {
       toast(t(connectErrorKey('teams', codeOf(err)), { name }))
+    } finally {
       setSaving(false)
     }
   }

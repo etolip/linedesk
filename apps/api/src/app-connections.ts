@@ -4,18 +4,18 @@
 // stored encrypted beside it), and
 // disconnecting with revocation. Sending finished calls to them is app-pushes.ts. Each app's HTTP is in
 // @linedesk/connectors; its OAuth app (client ID and secret) is the install's, under Server admin › Providers.
-import { createHash, randomBytes } from 'node:crypto'
+import { randomBytes } from 'node:crypto'
 import {
   APP_SETTINGS,
+  appSettingOn,
+  SHOP_VERIFY_SETTINGS,
   type AppConnectError,
   type AppConnectStartData,
   type AppConnectWebhookData,
   type AppDisconnectData,
   type AppSettingId,
-  appSettingOn,
   type ConnectableApp,
   type IntegrationAvailableData,
-  SHOP_VERIFY_SETTINGS,
 } from '@linedesk/actions'
 import {
   APP_IDS,
@@ -45,13 +45,13 @@ import {
 } from '@linedesk/db'
 import { and, eq, gt, inArray, isNull, lt, notInArray, or, sql } from 'drizzle-orm'
 import type { Actor } from './context.ts'
-import { Forbidden, type Handler, type HandlerCtx, Reject } from './handler-context.ts'
-import { mailAvailable } from './mail-connections.ts'
+import { type Handler, type HandlerCtx, Forbidden, Reject } from './handler-context.ts'
 import { noteProviderFailure, noteProviderOk } from './provider-failures.ts'
 import { resolveProvider } from './provider-settings.ts'
-import { decryptSecret, encryptSecret, hasSecretsKey, SecretsKeyError } from './secrets.ts'
-import { markShopifySetupConnected, shopifyConnectOpen } from './shopify-setup.ts'
 import { carrierSlot } from './workspace-carrier.ts'
+import { mailAvailable } from './mail-connections.ts'
+import { markShopifySetupConnected, shopifyConnectOpen } from './shopify-setup.ts'
+import { decryptSecret, encryptSecret, hasSecretsKey, SecretsKeyError } from './secrets.ts'
 
 // The action's list of apps and the connectors' are the same.
 const sameApps: readonly ConnectableApp[] = APP_IDS satisfies readonly ConnectableApp[]
@@ -707,7 +707,7 @@ export const appConnectionHandlers: Record<string, Handler> = {
     if (!isTeamsWebhookUrl(url))
       // i18n-ignore: the API error body for logs and API clients; the web app shows the key of the code
       throw rejectApp('invalid_webhook', 'Enter a valid HTTPS webhook URL from Microsoft Teams or Power Automate.')
-    const accountId = createHash('sha256').update(url).digest('hex').slice(0, 24)
+    const accountId = 'webhook'
     const existing = await connectionOf(tx, workspace_id, input.app)
     let connection: AppConnection
     if (existing) {

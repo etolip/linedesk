@@ -9,27 +9,26 @@
 // Phone carriers are not here: they are Server admin's (provider keys).
 // To add one (a CLI, once it has an install command): one entry in CATALOG, its name and line in
 // settings.json (settings.integrations.card.<id>.*), and its status in statusOf.
-
+import { type MessageKey, msg } from '@linedesk/i18n'
 import {
   APP_SETTINGS,
+  type BusinessKind,
+  type BusinessTrait,
+  traitsOf,
   type AppConnectError,
   type AppSettingId,
   appSettingOn,
-  type BusinessKind,
-  type BusinessTrait,
   type ConnectableApp,
   claudeConnectorLink,
-  cursorMcpInstallLink,
   type IntegrationAvailableData,
+  cursorMcpInstallLink,
   isAppConnectError,
   isMailConnectError,
   type MailConnectError,
   type MailProviderId,
-  traitsOf,
   vscodeMcpInstallLink,
 } from '@linedesk/actions'
 import type { AppConnection, AppErrorCode } from '@linedesk/db/types'
-import { type MessageKey, msg } from '@linedesk/i18n'
 import type { ProviderId } from '../settings/calendarModel.ts'
 
 export type CategoryId = 'automation' | 'calendars' | 'crm' | 'commerce' | 'chat' | 'email' | 'developers'

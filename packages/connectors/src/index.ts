@@ -1,5 +1,6 @@
-export { appConnector, appOAuth } from './apps.ts'
+export * from './types.ts'
 export * from './crm.ts'
+export { appConnector, appOAuth } from './apps.ts'
 export {
   createHubSpotConnector,
   createHubSpotCrm,
@@ -21,12 +22,21 @@ export {
   throttleWaitSec,
 } from './jobber.ts'
 export {
+  createSlackConnector,
+  createSlackOAuth,
+  retryAfter,
+  SLACK_API,
+  SLACK_SCOPES,
+  slackMessage,
+  webhookError,
+} from './slack.ts'
+export {
   createShopifyConnector,
   createShopifyCrm,
   createShopifyOAuth,
   createShopifyStore,
   quoteTerm,
-  SESSION_TOKEN_LEEWAY_SEC,
+  samePhone,
   SHOPIFY_API_VERSION,
   SHOPIFY_SCOPES,
   SHOPIFY_TAG,
@@ -37,28 +47,12 @@ export {
   type ShopifyProduct,
   type ShopifySessionClaims,
   type ShopifyStore,
-  samePhone,
+  SESSION_TOKEN_LEEWAY_SEC,
   shopDomain,
   verifyShopifyQuery,
   verifyShopifySessionToken,
   verifyShopifyWebhook,
 } from './shopify.ts'
-export {
-  createSlackConnector,
-  createSlackOAuth,
-  retryAfter,
-  SLACK_API,
-  SLACK_SCOPES,
-  slackMessage,
-  webhookError,
-} from './slack.ts'
-export {
-  createTeamsConnector,
-  isTeamsWebhookUrl,
-  teamsMessage,
-  teamsWebhookError,
-} from './teams.ts'
-export * from './types.ts'
 export {
   createZohoConnector,
   createZohoCrm,
@@ -74,3 +68,9 @@ export {
   zohoDuration,
   zohoPhoneSearchTerms,
 } from './zoho.ts'
+export {
+  createTeamsConnector,
+  isTeamsWebhookUrl,
+  teamsMessage,
+  teamsWebhookError,
+} from './teams.ts'
