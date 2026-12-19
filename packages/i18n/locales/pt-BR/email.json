@@ -241,7 +241,6 @@
   "adminAlert.unknown": "Desconhecido",
   "adminAlert.utc": "{time} UTC",
   "appPush.caller": "Quem ligou",
-  "appPush.duration": "Duração",
   "appPush.nextSteps": "Próximos passos",
   "appPush.number": "Número",
   "appPush.openCall": "Abrir a chamada no {brand}",
